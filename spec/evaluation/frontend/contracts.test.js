@@ -52,7 +52,7 @@ test('[JS-23] Genau 2000 Zeichen werden angenommen', () => {
 });
 test('[JS-24] Prompt entspricht der dokumentierten Instrumentversion', () => {
   checkEqual(assessmentPrompt, readFileSync(new URL('../fixtures/prompt_v1.txt', import.meta.url), 'utf8'), "assessmentPrompt");
-  const schema = JSON.parse(assessmentPrompt.slice(assessmentPrompt.lastIndexOf('\n') + 1));
+  const schema = JSON.parse(assessmentPrompt.slice(assessmentPrompt.lastIndexOf('{')));
   checkEqual(Object.keys(schema), keys, "Object.keys(schema)");
   checkEqual(parseInference(JSON.stringify(schema)), schema, "parseInference(JSON.stringify(schema))");
 });
