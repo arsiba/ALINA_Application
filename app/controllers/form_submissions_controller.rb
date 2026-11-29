@@ -1,22 +1,26 @@
 class FormSubmissionsController < ApplicationController
   def create
-    unless valid_submission?
+    submission = ActionController::Parameters.new(request.request_parameters) if request.content_mime_type == Mime[:json]
+    unless valid_submission?(submission)
       return render json: { error: "Unbekannter Abschnitt oder ungültige Angaben." }, status: :unprocessable_content
     end
 
-    public_id = params[:assessment_id].downcase
+    public_id = submission[:assessment_id].downcase
     if participation_cookies.participated? && !Assessment.completed.exists?(public_id: public_id)
       return render json: { error: "In diesem Browser wurde bereits eine Teilnahme abgeschlossen. Eine erneute Teilnahme ist nicht möglich." }, status: :conflict
     end
 
-    if params[:step] == "baseline"
-      AssessmentSubmission.baseline(public_id: public_id, data: params[:data])
+    step = submission[:step]
+    if step == "baseline"
+      AssessmentSubmission.baseline(public_id: public_id, data: submission[:data])
     else
-      AssessmentSubmission.evaluation(public_id: public_id, data: params[:data])
+      AssessmentSubmission.evaluation(public_id: public_id, data: submission[:data])
       participation_cookies.mark_participated
     end
 
-    render json: { accepted: true, step: params[:step] }
+    render json: { accepted: true, step: step }
+  rescue ActionDispatch::Http::Parameters::ParseError
+    render json: { error: "Ungültige JSON-Anfrage." }, status: :bad_request
   rescue ActiveRecord::RecordNotFound
     render json: { error: "Die zugehörige Befragung wurde nicht gefunden. Bitte sende zuerst die Basisdaten." }, status: :not_found
   rescue AssessmentSubmission::Conflict
@@ -27,11 +31,12 @@ class FormSubmissionsController < ApplicationController
 
   private
 
-  def valid_submission?
-    return false unless params[:assessment_id].is_a?(String) && params[:assessment_id].match?(/\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i)
+  def valid_submission?(submission)
+    return false unless exact_keys?(submission, %w[assessment_id step data])
+    return false unless submission[:assessment_id].is_a?(String) && submission[:assessment_id].match?(/\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i)
 
-    data = params[:data]
-    case params[:step]
+    data = submission[:data]
+    case submission[:step]
     when "baseline"
       exact_keys?(data, %w[basis expectations]) &&
         exact_keys?(data[:basis], %w[age_group model]) &&

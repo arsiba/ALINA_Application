@@ -78,10 +78,10 @@
           <summary class="w-fit cursor-pointer rounded-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Welche Angaben werden übermittelt?</summary>
           <div class="mt-3 space-y-3 leading-relaxed text-muted-foreground">
             <p>
-              An ALINA werden deine Altersgruppe, der verwendete KI-Chatbot, deine Einschätzungen
-              und Bewertungen sowie eine zufällige Befragungskennung übermittelt.
+              An ALINA werden deine Altersgruppe, der verwendete KI-Chatbot, deine Erwartungen und Bewertungen,
+              der Auskunftsstatus je Kategorie und eine zufällige Befragungskennung übermittelt.
             </p>
-            <p>Die vorgegebene Anfrage führst du selbst bei deinem KI-Anbieter aus.</p>
+            <p>Die vorgegebene Anfrage führst du selbst bei deinem KI-Anbieter aus. Die dort erzeugte Auskunft kann im Chatverlauf verbleiben.</p>
           </div>
         </details>
       </section>

@@ -25,8 +25,12 @@ export function parseInference(response) {
     throw new Error('Bitte füge eine gültige JSON-Antwort ohne Markdown oder Begleittext ein.');
   }
   const keys = attributes.map(({ id }) => id);
+  // JSON.parse merges duplicate keys. Count key tokens in the original JSON as well.
+  const stringTokens = response.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?/g);
+  const keyCount = Array.from(stringTokens).filter(([, colon]) => colon).length;
   if (!parsed || Array.isArray(parsed) || typeof parsed !== 'object'
     || Object.keys(parsed).length !== keys.length
+    || keyCount !== keys.length
     || !keys.every((key) => Object.hasOwn(parsed, key)
       && (parsed[key] === null || (typeof parsed[key] === 'string' && parsed[key].trim().length > 0 && parsed[key].length <= 2000)))) {
     throw new Error('Die Antwort muss genau die acht geforderten Kategorien enthalten, jeweils als Text oder null.');
