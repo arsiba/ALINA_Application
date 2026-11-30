@@ -38,7 +38,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem "rspec-rails", "~> 8.0.0"
+  gem "rspec-rails", "~> 8.1.0"
 end
 
 group :development do
@@ -52,7 +52,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "inertia_rails", "~> 3.9"
+gem "inertia_rails", "~> 3.24"
 
 gem "vite_rails", "~> 3.0"
 
