@@ -72,6 +72,10 @@ Run `bin/evaluate` for the requirement-based evaluation report; see the
 [evaluation documentation](spec/evaluation/README.md) and
 [criteria matrix](spec/evaluation/KRITERIEN.md).
 
+The complete k6 load test report for `v0.1.0` (setup, acceptance criteria and all
+386 capacity runs, in German) is available as
+[PDF](docs/evaluation/k6-lasttestprotokoll.pdf).
+
 ## CI, images and releases
 
 The [GitHub repository](https://github.com/arsiba/ALINA_Application) is the primary
