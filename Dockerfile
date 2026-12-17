@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-ARG RUBY_VERSION=4.0.7
+ARG RUBY_VERSION=4.0.10
 ARG NODE_VERSION=24.19.0
 FROM node:${NODE_VERSION}-bookworm-slim AS node
 FROM ruby:${RUBY_VERSION}-slim-bookworm AS base
